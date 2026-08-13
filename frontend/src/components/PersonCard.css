@@ -1,0 +1,39 @@
+.person-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.person-card:hover {
+  border-color: rgba(124, 108, 255, 0.4);
+  background: var(--bg-elevated);
+}
+
+.person-card-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+}
+
+.person-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-card-name {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.person-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,71 @@
+.network-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.network-item {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.network-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.network-item-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.network-item-name {
+  font-weight: 600;
+}
+
+.network-item-movies {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.network-second-hop {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.network-second-hop-title {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.network-second-hop-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.network-tag {
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+}
+
+.filmography-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+.filmography-role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}

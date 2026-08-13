@@ -1,0 +1,55 @@
+.graph-path {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.graph-path-node {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.graph-path-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-elevated);
+}
+
+.graph-path-name {
+  font-weight: 600;
+}
+
+.graph-path-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.graph-path-connector {
+  display: flex;
+  align-items: center;
+  padding: 0.35rem 0 0.35rem 1.35rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.graph-path-connector-line {
+  width: 2px;
+  height: 24px;
+  background: var(--border);
+  margin-right: 0.75rem;
+}
+
+.graph-path-summary {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(124, 108, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
