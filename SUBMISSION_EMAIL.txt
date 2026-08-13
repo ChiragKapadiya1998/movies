@@ -1,0 +1,20 @@
+To: hr@wexa.ai
+Subject: CognoDB Assignment 2 – Chirag Kapadiya
+
+Hello,
+
+Please find my CognoDB Assignment 2 submission below.
+
+GitHub repository: https://github.com/ChiragKapadiya1998/movies
+Live demo: https://frontend-fawn-rho-u5z0h80elz.vercel.app
+Screen recording: https://github.com/ChiragKapadiya1998/movies/blob/main/docs/demo/walkthrough.webm
+
+Project: Movie Graph Explorer — a graph-powered web app for exploring movies, actors, co-star networks, shortest paths between actors, and graph-based recommendations.
+
+Stack: CognoDB Cloud (openCypher/Bolt), FastAPI + Neo4j Python driver, React + TypeScript.
+
+The CognoDB instance remains running for your review.
+
+Thank you,
+Chirag Kapadiya
+chiragkapadiya1998@gmail.com

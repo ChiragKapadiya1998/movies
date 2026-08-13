@@ -198,12 +198,14 @@ Or use the included [`render.yaml`](render.yaml) Blueprint.
 - [x] Seed production CognoDB instance
 - [x] Verify `/health` returns `{"status":"ok","database":"connected"}`
 - [x] Record ~2 min screen recording: search → person detail → explore path → recommendations
-- [ ] Add live demo URL after Vercel + Render deploy (see [DEPLOY.md](DEPLOY.md))
+- [x] Add live demo URL after Vercel + Render deploy (see [DEPLOY.md](DEPLOY.md))
 
 ## Demo
 
-- **Live app:** Deploy with [DEPLOY.md](DEPLOY.md) — set `VITE_API_URL` to your Render backend URL on Vercel
-- **Screen recording:** [docs/demo/walkthrough.webm](docs/demo/walkthrough.webm) (also upload to Loom/YouTube/Drive for submission)
+- **Live app:** https://frontend-fawn-rho-u5z0h80elz.vercel.app
+- **API:** https://movie-graph-api.onrender.com
+- **GitHub:** https://github.com/ChiragKapadiya1998/movies
+- **Screen recording:** [docs/demo/walkthrough.webm](docs/demo/walkthrough.webm) · [GitHub raw link](https://github.com/ChiragKapadiya1998/movies/blob/main/docs/demo/walkthrough.webm)
 
 ## Screenshots
 

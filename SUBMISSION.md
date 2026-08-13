@@ -8,21 +8,22 @@ Use this checklist and email draft when submitting to Wexa AI.
 - [x] Local app verified (backend `/health`, frontend pages)
 - [x] README updated with screenshots and query documentation
 - [x] Screen recording captured (`docs/demo/walkthrough.webm`)
-- [ ] GitHub repository pushed (see commands below)
-- [ ] Backend deployed on Render
-- [ ] Frontend deployed on Vercel
-- [ ] Live demo URL added to README **Demo** section
-- [ ] Screen recording uploaded to Loom/YouTube/Drive (optional but recommended for reviewers)
-- [ ] Email sent to hr@wexa.ai
+- [x] GitHub repository pushed
+- [x] Backend deployed on Render — https://movie-graph-api.onrender.com
+- [x] Frontend deployed on Vercel — https://frontend-fawn-rho-u5z0h80elz.vercel.app
+- [x] Live demo URL added to README **Demo** section
+- [x] Screen recording in repo (`docs/demo/walkthrough.webm`)
+- [ ] Email sent to hr@wexa.ai (draft in [SUBMISSION_EMAIL.txt](SUBMISSION_EMAIL.txt))
 
 ## GitHub push (first time)
 
 ```powershell
 cd c:\Users\chiku\Documents\movie-graph-explorer
 
-# Create an empty repo on GitHub named "movie-graph-explorer", then:
-git remote add origin https://github.com/YOUR_USERNAME/movie-graph-explorer.git
-git branch -M main
+# Repository (already pushed):
+# https://github.com/ChiragKapadiya1998/movies
+
+git remote set-url origin https://github.com/ChiragKapadiya1998/movies.git
 git push -u origin main
 ```
 
@@ -47,9 +48,9 @@ Hello,
 
 Please find my CognoDB Assignment 2 submission below.
 
-GitHub repository: https://github.com/YOUR_USERNAME/movie-graph-explorer
-Live demo: https://YOUR_APP.vercel.app
-Screen recording: https://YOUR_RECORDING_LINK (or see docs/demo/walkthrough.webm in the repo)
+GitHub repository: https://github.com/ChiragKapadiya1998/movies
+Live demo: https://frontend-fawn-rho-u5z0h80elz.vercel.app
+Screen recording: https://github.com/ChiragKapadiya1998/movies/blob/main/docs/demo/walkthrough.webm
 
 Project: Movie Graph Explorer — a graph-powered web app for exploring movies, actors, co-star networks, shortest paths between actors, and graph-based recommendations.
 
