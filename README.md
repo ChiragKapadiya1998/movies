@@ -195,19 +195,29 @@ Or use the included [`render.yaml`](render.yaml) Blueprint.
 
 ### Demo checklist
 
-- [ ] Seed production CognoDB instance
-- [ ] Verify `/health` returns `{"status":"ok","database":"connected"}`
-- [ ] Record ~2 min screen recording: search → person detail → explore path → recommendations
-- [ ] Add demo URL and recording link below
+- [x] Seed production CognoDB instance
+- [x] Verify `/health` returns `{"status":"ok","database":"connected"}`
+- [x] Record ~2 min screen recording: search → person detail → explore path → recommendations
+- [ ] Add live demo URL after Vercel + Render deploy (see [DEPLOY.md](DEPLOY.md))
 
 ## Demo
 
-- **Live app:** _Add your Vercel URL here_
-- **Screen recording:** _Add your recording link here_
+- **Live app:** Deploy with [DEPLOY.md](DEPLOY.md) — set `VITE_API_URL` to your Render backend URL on Vercel
+- **Screen recording:** [docs/demo/walkthrough.webm](docs/demo/walkthrough.webm) (also upload to Loom/YouTube/Drive for submission)
 
 ## Screenshots
 
-_Add screenshots of Home, Movie Detail, Person Network, Explore, and Recommendations pages after running locally._
+| Home | Movie Detail |
+|------|--------------|
+| ![Home](docs/screenshots/home.png) | ![Movie Detail](docs/screenshots/movie-detail.png) |
+
+| Person Network | Explore |
+|----------------|---------|
+| ![Person Network](docs/screenshots/person-network.png) | ![Explore](docs/screenshots/explore.png) |
+
+| Recommendations |
+|-----------------|
+| ![Recommendations](docs/screenshots/recommendations.png) |
 
 ## Environment variables
 
