@@ -13,7 +13,7 @@ Use this checklist and email draft when submitting to Wexa AI.
 - [x] Frontend deployed on Vercel — https://frontend-fawn-rho-u5z0h80elz.vercel.app
 - [x] Live demo URL added to README **Demo** section
 - [x] Screen recording in repo (`docs/demo/walkthrough.webm`)
-- [ ] Email sent to hr@wexa.ai (draft in [SUBMISSION_EMAIL.txt](SUBMISSION_EMAIL.txt))
+- [x] Email draft prepared — see [SUBMISSION_EMAIL.txt](SUBMISSION_EMAIL.txt) (mailto opened; click Send in your mail app)
 
 ## GitHub push (first time)
 

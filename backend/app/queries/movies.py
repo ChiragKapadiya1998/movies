@@ -2,13 +2,15 @@ MOVIE_DETAIL_QUERY = """
 MATCH (m:Movie {id: $movieId})
 OPTIONAL MATCH (m)-[:HAS_GENRE]->(g:Genre)
 OPTIONAL MATCH (p:Person)-[r:ACTED_IN]->(m)
-WITH m, collect(DISTINCT {id: g.id, name: g.name}) AS genres,
-     collect(DISTINCT {
+WITH m,
+     [x IN collect(DISTINCT {id: g.id, name: g.name}) WHERE x.id IS NOT NULL | x] AS genres,
+     [x IN collect(DISTINCT {
          id: p.id, name: p.name, role: r.role,
          billingOrder: r.billingOrder, photoUrl: p.photoUrl
-     }) AS cast
+     }) WHERE x.id IS NOT NULL | x] AS cast
 OPTIONAL MATCH (d:Person)-[:DIRECTED]->(m)
-WITH m, genres, cast, collect(DISTINCT {id: d.id, name: d.name, photoUrl: d.photoUrl}) AS directors
+WITH m, genres, cast,
+     [x IN collect(DISTINCT {id: d.id, name: d.name, photoUrl: d.photoUrl}) WHERE x.id IS NOT NULL | x] AS directors
 RETURN m.id AS id, m.title AS title, m.year AS year, m.rating AS rating,
        m.posterUrl AS posterUrl, genres, cast, directors
 """

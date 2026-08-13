@@ -8,10 +8,19 @@ import PersonCard from '../components/PersonCard'
 import type { CastMember, PersonDetail, ShortestPathResult } from '../types'
 import './Explore.css'
 
+function mergePeople(existing: PersonDetail[], extra: PersonDetail[]): PersonDetail[] {
+  const byId = new Map(existing.map((p) => [p.id, p]))
+  for (const person of extra) {
+    byId.set(person.id, person)
+  }
+  return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name))
+}
+
 export default function ExplorePage() {
   const [searchParams] = useSearchParams()
+  const fromParam = searchParams.get('from') ?? ''
   const [people, setPeople] = useState<PersonDetail[]>([])
-  const [fromId, setFromId] = useState(searchParams.get('from') ?? '')
+  const [fromId, setFromId] = useState(fromParam)
   const [toId, setToId] = useState('')
   const [path, setPath] = useState<ShortestPathResult | null>(null)
   const [collaborators, setCollaborators] = useState<{ id: string; name: string; photoUrl?: string }[]>([])
@@ -19,6 +28,16 @@ export default function ExplorePage() {
   const [initialLoading, setInitialLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [searched, setSearched] = useState(false)
+
+  useEffect(() => {
+    setFromId(fromParam)
+  }, [fromParam])
+
+  useEffect(() => {
+    setPath(null)
+    setCollaborators([])
+    setSearched(false)
+  }, [fromId, toId])
 
   useEffect(() => {
     async function loadPeople() {
@@ -29,20 +48,39 @@ export default function ExplorePage() {
           const detail = await api.movie(movie.id)
           detail.cast.slice(0, 3).forEach((c: CastMember) => personIds.add(c.id))
         }
-        const personDetails = await Promise.all(
+        let personDetails = await Promise.all(
           Array.from(personIds)
             .slice(0, 20)
             .map((id) => api.person(id)),
         )
-        setPeople(personDetails.sort((a, b) => a.name.localeCompare(b.name)))
+
+        if (fromParam && !personIds.has(fromParam)) {
+          try {
+            const fromPerson = await api.person(fromParam)
+            personDetails = mergePeople(personDetails, [fromPerson])
+          } catch {
+            // Keep dropdown usable even if deep-linked person is missing
+          }
+        }
+
+        setPeople(mergePeople([], personDetails))
       } catch {
-        setPeople([])
+        if (fromParam) {
+          try {
+            const fromPerson = await api.person(fromParam)
+            setPeople([fromPerson])
+          } catch {
+            setPeople([])
+          }
+        } else {
+          setPeople([])
+        }
       } finally {
         setInitialLoading(false)
       }
     }
     loadPeople()
-  }, [])
+  }, [fromParam])
 
   const findPath = useCallback(async () => {
     if (!fromId || !toId) return
@@ -65,8 +103,8 @@ export default function ExplorePage() {
     }
   }, [fromId, toId])
 
-  const fromName = people.find((p) => p.id === fromId)?.name
-  const toName = people.find((p) => p.id === toId)?.name
+  const fromName = people.find((p) => p.id === fromId)?.name ?? 'Selected actor'
+  const toName = people.find((p) => p.id === toId)?.name ?? 'Selected actor'
 
   return (
     <div>

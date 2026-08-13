@@ -1,14 +1,14 @@
 PERSON_DETAIL_QUERY = """
 MATCH (p:Person {id: $personId})
 OPTIONAL MATCH (p)-[r:ACTED_IN]->(m:Movie)
-WITH p, collect(DISTINCT {
+WITH p, [x IN collect(DISTINCT {
     id: m.id, title: m.title, year: m.year, rating: m.rating,
     posterUrl: m.posterUrl, role: r.role
-}) AS actedIn
+}) WHERE x.id IS NOT NULL | x] AS actedIn
 OPTIONAL MATCH (p)-[:DIRECTED]->(dm:Movie)
-WITH p, actedIn, collect(DISTINCT {
+WITH p, actedIn, [x IN collect(DISTINCT {
     id: dm.id, title: dm.title, year: dm.year, rating: dm.rating, posterUrl: dm.posterUrl
-}) AS directed
+}) WHERE x.id IS NOT NULL | x] AS directed
 RETURN p.id AS id, p.name AS name, p.birthYear AS birthYear,
        p.photoUrl AS photoUrl, actedIn, directed
 """
